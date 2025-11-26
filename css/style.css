@@ -1,0 +1,238 @@
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("../fonts/JK-Maru-Gothic-M.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "MyCustomFont", sans-serif;
+  background: linear-gradient(180deg, #0a0a2e 0%, #1a1a4e 50%, #0a0a2e 100%);
+  color: #e0e0ff;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(180deg, #0a0a2e 0%, #151545 100%);
+  padding: 1.5em;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+
+header h1 {
+  color: #fffde0;
+  text-shadow: 0 0 10px rgba(255, 253, 200, 0.6);
+}
+
+header p {
+  color: #c0c0e0;
+}
+
+/* 星空背景 */
+.stars-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background: 
+    radial-gradient(1px 1px at 20px 30px, white, transparent),
+    radial-gradient(1.5px 1.5px at 40px 70px, rgba(255,255,200,0.9), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(200,220,255,0.8), transparent),
+    radial-gradient(2px 2px at 130px 80px, white, transparent),
+    radial-gradient(1px 1px at 160px 20px, rgba(255,255,200,0.7), transparent),
+    radial-gradient(1.5px 1.5px at 200px 60px, white, transparent),
+    radial-gradient(1px 1px at 250px 90px, rgba(200,220,255,0.9), transparent),
+    radial-gradient(2px 2px at 300px 30px, rgba(255,255,200,0.8), transparent),
+    radial-gradient(1px 1px at 350px 70px, white, transparent);
+  background-repeat: repeat;
+  background-size: 400px 100px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* 流れ星 */
+.shooting-star {
+  position: absolute;
+  top: 20%;
+  right: -50px;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 4s ease-in-out infinite;
+  animation-delay: 2s;
+  opacity: 0;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-45deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(-300px) translateY(150px) rotate(-45deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+main {
+  padding: 1em;
+  max-width: 800px;
+  margin: auto;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  margin-bottom: 2em;
+}
+
+canvas {
+  border: 1px solid #334;
+  background: #000;
+  display: block;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 50, 0.5);
+}
+
+.log {
+  font-size: 0.9em;
+  color: #888;
+  margin-top: 1em;
+}
+
+/* プレビュー関係 */
+.preview-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 1em;
+  gap: 1em;
+}
+
+.preview-controls button {
+  font-size: 1.2em;
+  padding: 0.6em 1.2em;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #4a5ad4 0%, #6b7fd4 100%);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(74, 90, 212, 0.4);
+}
+
+.preview-controls button:hover {
+  background: linear-gradient(135deg, #5a6ae4 0%, #7b8fe4 100%);
+  box-shadow: 0 4px 15px rgba(74, 90, 212, 0.6);
+}
+
+.preview-controls button:disabled {
+  background: #334;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 入力ボックスとセレクトボックス */
+.controls input[type="number"],
+.controls input[type="range"],
+.controls select {
+  border-radius: 8px;
+  border: 1px solid #445;
+  padding: 0.4em 0.6em;
+  font-size: 1em;
+  background-color: #1a1a3e;
+  color: #e0e0ff;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.controls select option {
+  background-color: #1a1a3e;
+  color: #e0e0ff;
+}
+
+/* チェックボックス */
+.controls input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #6b7fd4;
+  cursor: pointer;
+}
+
+/* ラベル全体 */
+.controls label {
+  background: linear-gradient(135deg, #1a1a3e 0%, #252555 100%);
+  padding: 0.8em 1em;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #334;
+}
+
+/* スタートボタン */
+#startButton {
+  font-size: 1.1em;
+  padding: 0.8em 1.4em;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #d4a04a 0%, #e8c060 100%);
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(212, 160, 74, 0.4);
+}
+
+#startButton:hover {
+  background: linear-gradient(135deg, #e4b05a 0%, #f8d070 100%);
+  box-shadow: 0 6px 20px rgba(212, 160, 74, 0.6);
+  transform: translateY(-2px);
+}
+
+#startButton:disabled {
+  background: #444;
+  color: #888;
+  box-shadow: none;
+  transform: none;
+}
+
+/* プレビューセクションの見出し */
+.preview h2 {
+  text-align: center;
+  font-size: 1.2em;
+  margin-bottom: 0.5em;
+  color: #a0a0d0;
+}
+
+/* スライダー値表示 */
+#starAmountValue {
+  color: #fffde0;
+  font-weight: bold;
+  min-width: 3em;
+  text-align: right;
+}
+
+/* 流れ星ラベル */
+#shootingStarLabel {
+  color: #fffde0;
+  margin-left: 0.5em;
+}
